@@ -1,0 +1,103 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriVision AI | Secure Access</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0; min-height: 100vh; display: grid;
+            place-items: center; padding: 25px;
+            font-family: Arial, sans-serif; color: #183528;
+            background: linear-gradient(135deg,#eaf7ef,#d5ecdc);
+        }
+        .auth-card {
+            width: 100%; max-width: 440px; padding: 38px;
+            background: white; border-radius: 22px;
+            box-shadow: 0 18px 55px rgba(18,59,41,.13);
+        }
+        .brand { text-align: center; font-size: 27px; font-weight: 800; color: #123b29; }
+        .brand span { color: #219653; }
+        .tag { text-align: center; font-size: 10px; letter-spacing: 2px; color: #829487; margin-top: 8px; }
+        h1 { text-align: center; font-size: 25px; margin: 30px 0 8px; }
+        .subtitle { text-align: center; color: #718278; font-size: 14px; margin-bottom: 25px; }
+        .tabs { display: flex; background: #edf5ef; padding: 5px; border-radius: 12px; margin-bottom: 24px; }
+        .tabs button {
+            width: 50%; border: 0; padding: 12px; border-radius: 9px;
+            background: transparent; color: #54705d; font-weight: 700; cursor: pointer;
+        }
+        .tabs button.active { background: white; color: #167342; box-shadow: 0 2px 8px #18352812; }
+        .field { margin-bottom: 17px; }
+        label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+        input {
+            width: 100%; padding: 14px; border: 1px solid #dce8df;
+            border-radius: 10px; font-size: 14px; outline: none;
+        }
+        input:focus { border-color: #249653; box-shadow: 0 0 0 3px #24965318; }
+        .submit {
+            width: 100%; padding: 15px; border: 0; border-radius: 10px;
+            background: linear-gradient(100deg,#145b36,#269653);
+            color: white; font-weight: 700; font-size: 15px; cursor: pointer;
+            margin-top: 5px;
+        }
+        .submit:disabled { opacity: .65; cursor: wait; }
+        .message { min-height: 20px; margin: 15px 0 0; text-align: center; font-size: 13px; color: #bd3838; }
+        .back { display: block; text-align: center; margin-top: 22px; color: #25834b; text-decoration: none; font-size: 13px; }
+        .secure { text-align: center; color: #829487; font-size: 11px; margin-top: 22px; }
+        [hidden] { display: none !important; }
+        @media(max-width:480px) { .auth-card { padding: 26px 20px; } }
+    </style>
+</head>
+<body>
+    <main class="auth-card">
+        <div class="brand">🌿 AgriVision <span>AI</span></div>
+        <div class="tag">SMART PLANT HEALTH SYSTEM</div>
+
+        <h1 id="heading">Welcome Back</h1>
+        <p class="subtitle" id="subtitle">Login to access your plant health dashboard.</p>
+
+        <div class="tabs">
+            <button type="button" class="active" id="loginTab">Login</button>
+            <button type="button" id="signupTab">Sign Up</button>
+        </div>
+
+        <form id="loginForm">
+            <div class="field">
+                <label for="loginEmail">Email Address</label>
+                <input id="loginEmail" type="email" required autocomplete="email" placeholder="you@example.com">
+            </div>
+            <div class="field">
+                <label for="loginPassword">Password</label>
+                <input id="loginPassword" type="password" required minlength="8" autocomplete="current-password" placeholder="Enter your password">
+            </div>
+            <button class="submit" type="submit">Login to Dashboard →</button>
+        </form>
+
+        <form id="signupForm" hidden>
+            <div class="field">
+                <label for="signupName">Full Name</label>
+                <input id="signupName" type="text" required minlength="2" maxlength="80" autocomplete="name" placeholder="Enter your name">
+            </div>
+            <div class="field">
+                <label for="signupEmail">Email Address</label>
+                <input id="signupEmail" type="email" required autocomplete="email" placeholder="you@example.com">
+            </div>
+            <div class="field">
+                <label for="signupPassword">Password</label>
+                <input id="signupPassword" type="password" required minlength="8" maxlength="128" autocomplete="new-password" placeholder="At least 8 characters">
+            </div>
+            <div class="field">
+                <label for="confirmPassword">Confirm Password</label>
+                <input id="confirmPassword" type="password" required minlength="8" autocomplete="new-password" placeholder="Enter password again">
+            </div>
+            <button class="submit" type="submit">Create My Account →</button>
+        </form>
+
+        <p class="message" id="message" role="status" aria-live="polite"></p>
+        <a class="back" href="index.html">← Back to AgriVision AI</a>
+        <p class="secure">🔒 Secure account access · AgriVision AI</p>
+    </main>
+    <script src="auth.js"></script>
+</body>
+</html>

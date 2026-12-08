@@ -1,0 +1,158 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriVision AI | Plant Disease Detection</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">🌿 AgriVision <span>AI</span></div>
+    <div class="nav-tag">SMART PLANT HEALTH SYSTEM</div>
+    <div class="user-controls">
+        <span id="welcomeUser">Welcome</span>
+        <button type="button" id="logoutBtn">Logout ↗</button>
+    </div>
+</header>
+
+<main class="container">
+    <section class="hero">
+        <div class="hero-content">
+            <span class="eyebrow">AI POWERED AGRICULTURE</span>
+            <h1>Protect Your Crops<br><span>With Artificial Intelligence</span></h1>
+            <p>Upload a plant leaf image and let our AI model identify possible diseases in seconds.</p>
+        </div>
+        <div class="hero-icon">🌱</div>
+    </section>
+
+    <section class="workspace">
+        <div class="upload-card">
+            <div class="section-heading">
+                <span class="step-number">01</span>
+                <div>
+                    <h2>Upload Leaf Image</h2>
+                    <p>Select a clear image of a plant leaf.</p>
+                </div>
+            </div>
+
+            <label for="imageInput" class="drop-zone" id="dropZone">
+                <div class="upload-icon">📸</div>
+                <h3>Upload Your Plant Leaf</h3>
+                <p>Drag and drop your leaf photo here, or browse your device</p>
+                <span class="browse-pill">📁 Browse Image</span>
+<span class="file-types">JPG, JPEG or PNG · Maximum 10 MB</span>
+<span class="upload-hint">💡 Tip: Use a clear, well-lit photo of a single leaf.</span>
+                <input type="file" id="imageInput" accept="image/png,image/jpeg,image/jpg" hidden>
+            </label>
+            <div class="camera-panel">
+                <button type="button" class="change-btn" id="cameraBtn">📷 Use Webcam</button>
+                <video id="cameraPreview" autoplay playsinline hidden style="width:100%;max-width:400px;border-radius:12px;margin-top:12px"></video>
+                <div>
+                    <button type="button" class="analyze-btn" id="captureBtn" hidden>Capture Photo</button>
+                    <button type="button" class="change-btn" id="stopCameraBtn" hidden>Stop Camera</button>
+                </div>
+            </div>
+            <div class="preview-box" id="previewBox" hidden>
+                <img id="previewImage" alt="Selected plant leaf">
+                <p id="fileName"></p>
+                <button type="button" class="change-btn" id="changeImage">Change Image</button>
+            </div>
+
+            <button type="button" class="analyze-btn" id="analyzeBtn" disabled>
+                Analyze Plant <span>→</span>
+            </button>
+            <p class="status-message" id="statusMessage">Upload an image to begin analysis.</p>
+        </div>
+
+        <div class="result-card">
+            <div class="section-heading">
+                <span class="step-number">02</span>
+                <div>
+                    <h2>AI Detection Result</h2>
+                    <p>Your plant health report will appear here.</p>
+                </div>
+            </div>
+
+            <div class="empty-result" id="emptyResult">
+                <div class="result-icon">🔬</div>
+                <h3>Waiting for Analysis</h3>
+                <p>Your detection results will be displayed here after image analysis.</p>
+            </div>
+
+            <div class="result-content" id="resultContent" hidden>
+                <div class="result-status" id="resultStatus">DETECTION COMPLETE</div>
+                <p class="result-label">IDENTIFIED CONDITION</p>
+                <h2 id="diseaseName">Plant Disease</h2>
+
+                <div class="confidence-area">
+                    <div class="confidence-heading">
+                        <span>AI Confidence Score</span>
+                        <strong id="confidenceText">0%</strong>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="confidenceBar"></div>
+                    </div>
+                </div>
+
+                <div class="result-note">
+                    <span>💡</span>
+                    <p id="resultNote">This result is an AI prediction. Confirm important diagnoses with an agricultural expert.</p>
+                </div>
+                <div class="guidance-box" id="guidanceBox"></div>
+<button type="button" class="download-btn" id="downloadReportBtn">📄 Download PDF Report</button>
+                <button type="button" class="reset-btn" id="resetBtn">Analyze Another Image</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="ai-assistant-section">
+        <div class="section-heading">
+            <span class="step-number">03</span>
+            <div>
+                <h2>AI Farming Assistant</h2>
+                <p>Ask questions about plant diseases, crops and farming.</p>
+            </div>
+        </div>
+        <div class="chat-panel">
+            <div class="chat-messages" id="chatMessages" aria-live="polite">
+                <div class="chat-bubble assistant-message">
+                    Assalam-o-Alaikum! I am your AgriVision AI Farming Assistant. How can I help you?
+                </div>
+            </div>
+            <div class="chat-input-row">
+                <input type="text" id="chatInput" placeholder="Ask your farming question..." maxlength="4000">
+                <button type="button" id="chatMicBtn">Microphone</button>
+                <button type="button" id="chatSendBtn">Send</button>
+            </div>
+            <div class="chat-tools">
+                <button type="button" id="chatSpeakBtn">🔊 Read Last Answer</button>
+                <button type="button" id="chatStopSpeakBtn">⏹ Stop Speaking</button>
+                <span id="chatStatus">AI Assistant ready</span>
+            </div>
+        </div>
+    </section>
+    <section class="how-it-works">
+        <h2>How AgriVision AI Works</h2>
+        <div class="steps">
+            <div><span>📤</span><h3>Upload</h3><p>Choose a plant leaf photo.</p></div>
+            <div><span>🧠</span><h3>AI Analysis</h3><p>Our trained CNN model analyzes the image.</p></div>
+            <div><span>📊</span><h3>Get Results</h3><p>View the predicted condition and confidence.</p></div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>AgriVision AI — Plant Disease Detection System</p>
+    <span>AI & Machine Learning Semester Project | 2026</span>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+

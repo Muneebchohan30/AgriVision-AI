@@ -1,0 +1,30 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+
+# Private configuration
+.env*
+!.env.example
+
+# Python environment and cache
+venv/
+__pycache__/
+*.pyc
+
+# Private databases and datasets
+*.db
+data/
+
+# Archives and temporary files
+*.zip
+*.log
+
+# Old project archive
+archive/
+
+# Backup files
+*backup*
+
+# Jupyter temporary files
+.ipynb_checkpoints/
